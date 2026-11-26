@@ -104,6 +104,8 @@ uv run mkdocs serve                                 # preview the docs site
 - Read the LSP child's stdout in `tests/test_lsp.py` with `os.read` on a raw fd.
   A buffered read swallows the frame, and the following `select` then reports an
   empty pipe.
+- CI runs on `windows-latest` too. Tests must pass there: use pathlib and avoid
+  POSIX-only assumptions.
 
 ## Conventions
 
