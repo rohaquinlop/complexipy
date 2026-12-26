@@ -57,9 +57,8 @@ uv run mkdocs serve                                 # preview the docs site
   overlap, and caps the result at 5 plans per function. `effectiveness` in
   `RuleMetadata` is the single ranking source; no `match rule_id` exists
   anywhere.
-- Rule selection lives in one `RuleSet`: `--ignore` wins over `--select`, a bare
-  `# complexipy: ignore` drops the function, and `# complexipy: ignore[C007]`
-  subtracts rules for one function only.
+- Rule selection lives in one `RuleSet`: `--ignore` wins over `--select`, bare
+  `# complexipy: ignore` drops the function; `# complexipy: ignore[C007]` subtracts rules for that function only.
 - A new rule is registered in `register_defaults()` and documented in both
   `docs/refactoring-rules.md` and `docs/es/refactoring-rules.md`.
 - Never emit a suggestion the tool cannot stand behind. When a heuristic is not
@@ -91,8 +90,8 @@ uv run mkdocs serve                                 # preview the docs site
   paper conformance. An algorithm change renegotiates those numbers
   deliberately, never to make a run go green, and adds `TestPaperConformance`
   cases asserting `code_complexity(code).complexity` for what it fixes and keeps.
-- `tests/fixtures/refactor_plans/` holds rule-behaviour fixtures and stays out of
-  the `tests/src/` corpus, so rule work does not perturb the asserted totals.
+- `tests/fixtures/refactor_plans/` holds rule-behaviour fixtures outside the
+  `tests/src/` corpus, so rule work does not perturb asserted totals.
 - `pyproject.toml` collects `tests/main.py` (`python_files`) and skips
   `tests/src/` (`norecursedirs`).
 - Rust tests that need private items are a `mod tests;` child module in a sibling
@@ -127,8 +126,7 @@ uv run mkdocs serve                                 # preview the docs site
 
 - No comments in code. The code must speak for itself.
 - Exception: YAML and shell scripts may carry a comment that records a build
-  invariant or the reason for a step. Those files are read while editing CI,
-  and the comment is often the rule's only record.
+  invariant or step reason, since the comment is often the rule's only record.
 - Docstrings only when necessary, and only about what the function does. Never a
   changelog or a history note.
 - ASCII punctuation only. No em dash, en dash, or horizontal bar in code,
